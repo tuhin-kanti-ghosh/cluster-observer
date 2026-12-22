@@ -1,0 +1,15 @@
+groups:
+  - name: cluster-observer-recording
+    interval: 30s
+    rules:
+      - record: job:observer_http_request_rate5m:sum
+        expr: sum(rate(observer_http_requests_total[5m])) by (job)
+
+      - record: job:observer_http_error_rate5m:ratio
+        expr: |
+          sum(rate(observer_http_requests_total{code=~"5.."}[5m])) by (job)
+            /
+          sum(rate(observer_http_requests_total[5m])) by (job)
+
+      - record: job:observer_up:bool
+        expr: up{job="observer"}

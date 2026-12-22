@@ -1,0 +1,12 @@
+.git
+.deploy
+deploy
+*.md
+*.log
+*.tmp
+.dockerignore
+Dockerfile
+data
+*.json
+!go.mod
+.env*

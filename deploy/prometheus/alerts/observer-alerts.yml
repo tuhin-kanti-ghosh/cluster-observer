@@ -1,0 +1,29 @@
+groups:
+  - name: cluster-observer
+    rules:
+      - alert: ObserverDown
+        expr: up{job="observer"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Observer is unreachable
+          description: Prometheus cannot scrape the cluster-observer target for 5 minutes.
+
+      - alert: ObserverApiUnauthorized
+        expr: observer_http_requests_total{code=~"5..",job="observer"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Observer returning 5xx responses
+          description: The cluster-observer HTTP API is returning server errors.
+
+      - alert: OpenCostTargetDown
+        expr: up{job="opencost"} == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: OpenCost endpoint unreachable
+          description: The OpenCost exporter at host.docker.internal:9003 has not been scraped successfully for 15 minutes. Start OpenCost in a Kubernetes cluster or point OPENCOST_URL at a reachable instance.

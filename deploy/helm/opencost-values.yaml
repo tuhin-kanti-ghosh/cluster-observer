@@ -1,0 +1,32 @@
+clusterName: null
+
+opencost:
+  exporter:
+    apiPort: 9003
+    defaultClusterId: default-cluster
+    image:
+      registry: ghcr.io
+      repository: opencost/opencost
+      tag: 1.121.2
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 1Gi
+    extraEnv:
+      PROMETHEUS_URL: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+
+  ui:
+    enabled: false
+
+  prometheus:
+    internal:
+      enabled: true
+      serviceName: kube-prometheus-stack-prometheus
+      namespaceName: monitoring
+      port: 9090
+      scheme: http
+
+  cloudCost:
+    enabled: false
